@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Meta Ads — Seguro de Vida Porto Seguro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --surface3: #1e1e28;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --accent: #e8c547;
+    --accent2: #f0a500;
+    --accent-dim: rgba(232,197,71,0.1);
+    --accent-dim2: rgba(232,197,71,0.05);
+    --text: #f0ede8;
+    --text-muted: #7a7885;
+    --text-subtle: #4a4858;
+    --green: #4ade80;
+    --green-dim: rgba(74,222,128,0.1);
+    --blue: #60a5fa;
+    --blue-dim: rgba(96,165,250,0.1);
+    --red: #f87171;
+    --red-dim: rgba(248,113,113,0.1);
+    --porto: #e8c547;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(232,197,71,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(96,165,250,0.03) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(232,197,71,0.2);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero-badge span { font-size: 14px; }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 54px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  /* Stats row */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--border-hover); }
+
+  .stat-card .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .stat-card .label {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Progress global */
+  .progress-global {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .progress-global .info { flex: 1; }
+
+  .progress-global .info h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .bar-track {
+    background: var(--surface3);
+    border-radius: 100px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 0%;
+  }
+
+  .progress-global .counter {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .progress-global .counter span {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* ── PHASES ── */
+  .phase {
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .phase:hover { border-color: var(--border-hover); }
+  .phase.complete { border-color: rgba(74,222,128,0.25); }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 24px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface);
+    transition: background 0.2s;
+  }
+
+  .phase-header:hover { background: var(--surface2); }
+
+  .phase-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+
+  .phase-meta { flex: 1; min-width: 0; }
+
+  .phase-meta h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+
+  .phase-meta p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .phase-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .phase-progress-pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: var(--surface3);
+    color: var(--text-muted);
+    transition: all 0.3s;
+  }
+
+  .phase-chevron {
+    width: 20px;
+    height: 20px;
+    color: var(--text-subtle);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .phase-chevron.open { transform: rotate(180deg); }
+
+  /* Phase body */
+  .phase-body {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .phase-body.open { display: block; }
+
+  /* Steps */
+  .step {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .step-check {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--text-subtle);
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+  }
+
+  .step-check.checked {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .step-check.checked::after {
+    content: '';
+    width: 12px;
+    height: 8px;
+    border-left: 2px solid #0a0a0f;
+    border-bottom: 2px solid #0a0a0f;
+    transform: rotate(-45deg) translateY(-1px);
+    display: block;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+
+  .step-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+
+  .step.done .step-content h3 {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--text-subtle);
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 14px;
+  }
+
+  /* Example boxes */
+  .example {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-top: 12px;
+  }
+
+  .example-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .example-label::before {
+    content: '';
+    width: 12px;
+    height: 1px;
+    background: var(--text-subtle);
+    display: inline-block;
+  }
+
+  .example p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .example code {
+    font-family: 'DM Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: block;
+    color: var(--accent);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin-top: 8px;
+  }
+
+  /* Ad preview */
+  .ad-preview {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+    max-width: 380px;
+  }
+
+  .ad-preview-top {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .ad-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #003087, #0066cc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .ad-page-info { flex: 1; }
+  .ad-page-name { font-size: 13px; font-weight: 600; color: #1c1e21; }
+  .ad-page-meta { font-size: 11px; color: #65676b; }
+
+  .ad-preview-img {
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(135deg, #003087 0%, #0050aa 50%, #e8c547 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ad-preview-img .shield { font-size: 42px; }
+  .ad-preview-img .img-text { font-size: 16px; font-weight: 700; color: #fff; letter-spacing: -0.01em; text-align: center; padding: 0 20px; }
+
+  .ad-preview-body { padding: 14px; }
+  .ad-headline { font-size: 15px; font-weight: 700; color: #1c1e21; margin-bottom: 4px; line-height: 1.3; }
+  .ad-desc { font-size: 13px; color: #65676b; line-height: 1.4; margin-bottom: 12px; }
+  .ad-cta {
+    display: inline-block;
+    background: #0866ff;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 6px;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Tip / warn boxes */
+  .tip, .warn, .info-box {
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tip { background: var(--green-dim); border: 1px solid rgba(74,222,128,0.15); color: #86efac; }
+  .warn { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.15); color: #fcd34d; }
+  .info-box { background: var(--blue-dim); border: 1px solid rgba(96,165,250,0.15); color: #93c5fd; }
+
+  .tip-icon, .warn-icon, .info-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  /* Checklist items */
+  .checklist { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .check-row:hover { background: var(--surface2); border-color: var(--border); }
+  .check-row.done { opacity: 0.5; }
+
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--text-subtle);
+    border-radius: 5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .check-row.done .check-box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .check-row.done .check-box::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid #0a0a0f;
+    border-bottom: 2px solid #0a0a0f;
+    transform: rotate(-45deg) translateY(-1px);
+    display: block;
+  }
+
+  .check-row span {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .check-row.done span { text-decoration: line-through; color: var(--text-subtle); }
+
+  /* Color themes per phase */
+  .phase-1 .phase-num { background: rgba(232,197,71,0.12); color: var(--accent); }
+  .phase-2 .phase-num { background: rgba(74,222,128,0.1); color: var(--green); }
+  .phase-3 .phase-num { background: rgba(96,165,250,0.1); color: var(--blue); }
+  .phase-4 .phase-num { background: rgba(251,146,60,0.1); color: #fb923c; }
+  .phase-5 .phase-num { background: rgba(167,139,250,0.1); color: #a78bfa; }
+  .phase-6 .phase-num { background: rgba(248,113,113,0.1); color: var(--red); }
+
+  .tag-1 { background: rgba(232,197,71,0.12); color: var(--accent); }
+  .tag-2 { background: rgba(74,222,128,0.1); color: var(--green); }
+  .tag-3 { background: rgba(96,165,250,0.1); color: var(--blue); }
+  .tag-4 { background: rgba(251,146,60,0.1); color: #fb923c; }
+  .tag-5 { background: rgba(167,139,250,0.1); color: #a78bfa; }
+  .tag-6 { background: rgba(248,113,113,0.1); color: var(--red); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0 0;
+    margin-top: 64px;
+    text-align: center;
+    color: var(--text-subtle);
+    font-size: 13px;
+  }
+
+  footer strong { color: var(--text-muted); font-weight: 500; }
+
+  /* Scroll to top */
+  .back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    background: var(--surface);
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .back-top:hover { border-color: var(--border-hover); color: var(--text); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .wrapper { padding: 0 16px 60px; }
+    .hero { padding: 48px 0 40px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .progress-global { flex-direction: column; gap: 16px; text-align: center; }
+    .step { padding: 20px; }
+    .phase-header { padding: 18px 20px; }
+    .ad-preview { max-width: 100%; }
+    .phase-progress-pill { display: none; }
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .phase { animation: fadeIn 0.4s ease both; }
+  .phase:nth-child(1) { animation-delay: 0.05s; }
+  .phase:nth-child(2) { animation-delay: 0.1s; }
+  .phase:nth-child(3) { animation-delay: 0.15s; }
+  .phase:nth-child(4) { animation-delay: 0.2s; }
+  .phase:nth-child(5) { animation-delay: 0.25s; }
+  .phase:nth-child(6) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge"><span>🛡️</span> Porto Seguro · Meta Ads · B2B</div>
+    <h1>Guia completo para sua<br><em>primeira campanha</em> de leads</h1>
+    <p class="hero-sub">Checklist detalhado para subir sua campanha de Seguro de Vida Porto Seguro no Meta Ads — com exemplos reais, textos prontos e tudo que você precisa saber.</p>
+    <div class="stats">
+      <div class="stat-card">
+        <span class="num" id="stat-done">0</span>
+        <div class="label">etapas concluídas</div>
+      </div>
+      <div class="stat-card">
+        <span class="num" id="stat-total">0</span>
+        <div class="label">etapas no total</div>
+      </div>
+      <div class="stat-card">
+        <span class="num">R$20–40</span>
+        <div class="label">CPL estimado (bom)</div>
+      </div>
+      <div class="stat-card">
+        <span class="num">~2 sem</span>
+        <div class="label">para subir tudo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS GLOBAL -->
+  <div class="progress-global">
+    <div class="info">
+      <h3>Progresso geral</h3>
+      <div class="bar-track">
+        <div class="bar-fill" id="global-bar"></div>
+      </div>
+    </div>
+    <div class="counter"><span id="pct-num">0</span><span>%</span></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FASE 1 — PRÉ-REQUISITOS
+  ════════════════════════════════════════════ -->
+  <div class="phase phase-1" id="phase-1">
+    <div class="phase-header" onclick="togglePhase(1)">
+      <div class="phase-num">01</div>
+      <div class="phase-meta">
+        <h2>O que você precisa ter antes de começar</h2>
+        <p>Contas, acessos e documentação necessária</p>
+      </div>
+      <div class="phase-right">
+        <div class="phase-progress-pill" id="pill-1">0/5</div>
+        <svg class="phase-chevron" id="chev-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="phase-body" id="body-1">
+
+      <div class="step" id="step-1-1">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-1-1', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-1">Página</div>
+            <h3>Criar ou configurar sua Página do Facebook</h3>
+            <p>Toda campanha de anúncio na Meta precisa de uma Página do Facebook como "rosto" da marca. Ela aparece no canto superior do anúncio com foto e nome. Não precisa ser elaborada, mas precisa passar credibilidade.</p>
+            <div class="example">
+              <div class="example-label">Como deve ficar</div>
+              <p>Nome da página: <strong style="color:var(--text)">Porto Seguro — [Seu Nome] Corretor</strong><br>
+              Foto de perfil: Logo da Porto Seguro ou sua foto profissional<br>
+              Capa: imagem com seus contatos e "Corretor Autorizado Porto Seguro"<br>
+              Descrição: "Corretora autorizada Porto Seguro em Jacareí e região. Seguro de Vida, Saúde e muito mais. Atendimento rápido e personalizado."</p>
+            </div>
+            <div class="tip"><span class="tip-icon">💡</span> Quanto mais completa a página, maior a confiança do lead ao preencher o formulário. Adicione o telefone, horário de atendimento e pelo menos 3 posts antes de subir o anúncio.</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Página criada com nome profissional</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Foto de perfil e capa adicionadas</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Descrição e contatos preenchidos</span></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-1-2">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-1-2', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-1">Business Suite</div>
+            <h3>Criar conta no Meta Business Suite</h3>
+            <p>É em <strong style="color:var(--text)">business.facebook.com</strong> que você gerencia anúncios, leads, faturamento e permissões. Sem isso você não consegue criar campanhas profissionais nem baixar os leads do formulário.</p>
+            <div class="tip"><span class="tip-icon">💡</span> Use o mesmo email do Facebook pessoal. Depois vincule sua Página ao Business Suite em: Configurações → Contas → Páginas → Adicionar.</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Conta no Meta Business Suite criada</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Página do Facebook vinculada ao Business Suite</span></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-1-3">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-1-3', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-1">Pagamento</div>
+            <h3>Cadastrar cartão de crédito ou débito</h3>
+            <p>Sem forma de pagamento ativa, a campanha não sobe. Vá em: Gerenciador de Anúncios → Configurações de Cobrança → Adicionar método de pagamento.</p>
+            <div class="warn"><span class="warn-icon">⚠️</span> Seguro de vida é uma <strong>categoria especial</strong> na Meta. Antes de criar a campanha, você pode precisar aceitar termos adicionais de "Práticas de dados especiais". A Meta vai informar se necessário durante a criação.</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Cartão cadastrado no Gerenciador de Anúncios</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Limite do cartão compatível com o orçamento da campanha</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FASE 2 — ESTRATÉGIA
+  ════════════════════════════════════════════ -->
+  <div class="phase phase-2" id="phase-2">
+    <div class="phase-header" onclick="togglePhase(2)">
+      <div class="phase-num">02</div>
+      <div class="phase-meta">
+        <h2>Estratégia — quem você vai atingir</h2>
+        <p>Público, mensagem e proposta de valor</p>
+      </div>
+      <div class="phase-right">
+        <div class="phase-progress-pill" id="pill-2">0/4</div>
+        <svg class="phase-chevron" id="chev-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="phase-body" id="body-2">
+
+      <div class="step" id="step-2-1">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-2-1', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-2">Público B2B</div>
+            <h3>Definir o perfil do decisor que você quer atingir</h3>
+            <p>Como seu foco é PJ (empresas), você não vai atingir "a empresa" — você vai atingir a <strong style="color:var(--text)">pessoa que decide dentro da empresa</strong>: o dono, sócio, gerente de RH ou diretor financeiro. Esses perfis existem como pessoas físicas no Facebook.</p>
+            <div class="example">
+              <div class="example-label">Perfil de público recomendado</div>
+              <p>
+                <strong style="color:var(--text)">Localização:</strong> Jacareí + São José dos Campos + Taubaté (raio de 40km)<br>
+                <strong style="color:var(--text)">Idade:</strong> 28 a 55 anos<br>
+                <strong style="color:var(--text)">Cargos/interesses:</strong> Empreendedorismo, Gestão de empresas, RH, Folha de pagamento, MEI, Contabilidade<br>
+                <strong style="color:var(--text)">Comportamento:</strong> Proprietários de pequenas/médias empresas
+              </p>
+            </div>
+            <div class="info-box"><span class="info-icon">ℹ️</span> No Meta Ads, vá em "Segmentação detalhada" e busque por: "Proprietários de empresas", "Administração de empresas", "Recursos humanos", "Gestão de equipes".</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Defini as cidades e raio de abrangência</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Tenho claro quem é o decisor dentro da empresa que vou atingir</span></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-2-2">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-2-2', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-2">Proposta</div>
+            <h3>Definir o ângulo de venda para PJ</h3>
+            <p>Para empresas, o argumento não é emocional — é <strong style="color:var(--text)">racional e financeiro</strong>. O decisor quer saber o que ganha com isso (retenção de funcionários, benefício corporativo) e quanto vai custar.</p>
+            <div class="example">
+              <div class="example-label">Ângulos que funcionam para PJ</div>
+              <p>
+                ✓ "Ofereça seguro de vida como benefício sem pesar no caixa da empresa"<br>
+                ✓ "Reduza turnover com benefícios que custam menos do que você imagina"<br>
+                ✓ "Proteja seus sócios e colaboradores-chave com a Porto Seguro"<br>
+                ✓ "Benefício corporativo simples, sem burocracia, para empresas de qualquer tamanho"
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Escolhi o ângulo principal da minha comunicação</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Sei o que vou oferecer no formulário (cotação, consultoria, proposta)</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FASE 3 — CRIATIVO
+  ════════════════════════════════════════════ -->
+  <div class="phase phase-3" id="phase-3">
+    <div class="phase-header" onclick="togglePhase(3)">
+      <div class="phase-num">03</div>
+      <div class="phase-meta">
+        <h2>Criativo — imagem, headline e texto</h2>
+        <p>O que o decisor vai ver no feed</p>
+      </div>
+      <div class="phase-right">
+        <div class="phase-progress-pill" id="pill-3">0/3</div>
+        <svg class="phase-chevron" id="chev-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="phase-body" id="body-3">
+
+      <div class="step" id="step-3-1">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-3-1', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-3">Visual</div>
+            <h3>Criar a imagem ou vídeo do anúncio</h3>
+            <p>Para B2B no Meta, imagens limpas e profissionais performam melhor do que designs elaborados. Use a identidade visual da Porto Seguro associada à sua marca local.</p>
+            <div class="example">
+              <div class="example-label">Especificações técnicas</div>
+              <p>
+                <strong style="color:var(--text)">Feed (quadrado):</strong> 1080 × 1080px<br>
+                <strong style="color:var(--text)">Stories/Reels:</strong> 1080 × 1920px<br>
+                <strong style="color:var(--text)">Texto na imagem:</strong> máximo 20% da área (Meta penaliza mais)<br>
+                <strong style="color:var(--text)">Ferramenta gratuita:</strong> Canva.com → busque "anúncio seguro"
+              </p>
+            </div>
+            <div class="example">
+              <div class="example-label">Conceito visual recomendado</div>
+              <p>Fundo azul escuro (cor Porto Seguro) com escudo dourado centralizado. Texto: "Seguro de Vida Corporativo" em branco + logotipo Porto Seguro no canto. Sem excesso de informação.</p>
+            </div>
+            <div class="tip"><span class="tip-icon">💡</span> Crie <strong style="color:var(--text)">3 versões</strong> diferentes da imagem para fazer teste A/B. Varia a cor de fundo, o elemento central ou a chamada principal.</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Imagem no tamanho correto (1080×1080px)</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Texto na imagem ocupa menos de 20% da área</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Criei ao menos 2 variações para teste</span></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-3-2">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-3-2', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-3">Texto</div>
+            <h3>Textos prontos — 3 variações para testar</h3>
+            <p>Use as variações abaixo como base. Teste uma de cada vez por 7 dias e mantenha a que gera menor CPL.</p>
+
+            <div class="example">
+              <div class="example-label">Variação 1 — Benefício corporativo</div>
+              <div class="ad-preview">
+                <div class="ad-preview-top">
+                  <div class="ad-avatar">PS</div>
+                  <div class="ad-page-info">
+                    <div class="ad-page-name">Porto Seguro — Seu Corretor</div>
+                    <div class="ad-page-meta">Patrocinado · 🌐</div>
+                  </div>
+                </div>
+                <div class="ad-preview-img">
+                  <div class="shield">🛡️</div>
+                  <div class="img-text">Seguro de Vida Corporativo</div>
+                </div>
+                <div class="ad-preview-body">
+                  <div class="ad-headline">Sua empresa oferece seguro de vida aos funcionários?</div>
+                  <div class="ad-desc">Com a Porto Seguro, você oferece um benefício completo por menos do que imagina. Sem burocracia, sem letra miúda. Cotação gratuita em minutos.</div>
+                  <div class="ad-cta">Quero uma cotação gratuita</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="example" style="margin-top:16px">
+              <div class="example-label">Variação 2 — Custo acessível</div>
+              <code>Headline: Benefício que retém talento por menos de R$50/mês por colaborador
+
+Texto: Empresas que oferecem seguro de vida têm até 40% menos rotatividade. Com a Porto Seguro, você protege sua equipe com um dos planos mais completos do Brasil — e ainda fortalece sua marca empregadora.
+
+CTA: Simular custo para minha empresa</code>
+            </div>
+
+            <div class="example" style="margin-top:16px">
+              <div class="example-label">Variação 3 — Autoridade e urgência</div>
+              <code>Headline: Porto Seguro em Jacareí — cotação corporativa gratuita
+
+Texto: Você sabia que oferecer seguro de vida coletivo pode custar menos de R$30 por funcionário/mês? Preencha o formulário e nossa equipe monta uma proposta personalizada para o seu CNPJ em até 24h.
+
+CTA: Receber proposta personalizada</code>
+            </div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Escolhi ou adaptei pelo menos 1 variação de texto</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>CTA definido e coerente com o que o formulário vai oferecer</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FASE 4 — FORMULÁRIO
+  ════════════════════════════════════════════ -->
+  <div class="phase phase-4" id="phase-4">
+    <div class="phase-header" onclick="togglePhase(4)">
+      <div class="phase-num">04</div>
+      <div class="phase-meta">
+        <h2>Formulário de captação de leads</h2>
+        <p>O que o decisor vai preencher</p>
+      </div>
+      <div class="phase-right">
+        <div class="phase-progress-pill" id="pill-4">0/4</div>
+        <svg class="phase-chevron" id="chev-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="phase-body" id="body-4">
+
+      <div class="step" id="step-4-1">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-4-1', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-4">Campos</div>
+            <h3>Quais campos pedir no formulário</h3>
+            <p>Menos campos = mais preenchimentos. Pedir CNPJ, faturamento e número de funcionários logo de cara assusta e reduz muito a conversão. Guarde essas perguntas para a ligação.</p>
+            <div class="example">
+              <div class="example-label">Estrutura ideal do formulário</div>
+              <p>
+                <strong style="color:var(--text)">Campo 1:</strong> Nome completo (pré-preenchido pela Meta)<br>
+                <strong style="color:var(--text)">Campo 2:</strong> Telefone/WhatsApp (pré-preenchido pela Meta)<br>
+                <strong style="color:var(--text)">Campo 3:</strong> Nome da empresa<br>
+                <strong style="color:var(--text)">Campo 4 (qualificador):</strong> Quantos funcionários sua empresa tem?<br>
+                → Opções: 1 a 5 / 6 a 20 / 21 a 50 / Mais de 50
+              </p>
+            </div>
+            <div class="warn"><span class="warn-icon">⚠️</span> Não peça CNPJ, faturamento ou cargo no formulário. Essas informações você levanta na ligação. O formulário serve apenas para você ter o contato.</div>
+            <div class="example" style="margin-top:12px">
+              <div class="example-label">Mensagem de agradecimento (após envio)</div>
+              <code>Obrigado pelo interesse! 🛡️
+Nossa equipe entrará em contato em até 24h com uma proposta personalizada para sua empresa.
+
+Enquanto isso, salve nosso WhatsApp: (12) 9XXXX-XXXX</code>
+            </div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Campos do formulário definidos (máximo 4)</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Pergunta qualificadora de número de funcionários incluída</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Mensagem de agradecimento escrita</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Sei como baixar os leads (Gerenciador de Anúncios → Formulários de Lead)</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FASE 5 — CONFIGURAR A CAMPANHA
+  ════════════════════════════════════════════ -->
+  <div class="phase phase-5" id="phase-5">
+    <div class="phase-header" onclick="togglePhase(5)">
+      <div class="phase-num">05</div>
+      <div class="phase-meta">
+        <h2>Configurar a campanha no Gerenciador</h2>
+        <p>Passo a passo dentro do Meta Ads Manager</p>
+      </div>
+      <div class="phase-right">
+        <div class="phase-progress-pill" id="pill-5">0/6</div>
+        <svg class="phase-chevron" id="chev-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="phase-body" id="body-5">
+
+      <div class="step" id="step-5-1">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-5-1', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-5">Nível 1 · Campanha</div>
+            <h3>Criar a campanha com objetivo correto</h3>
+            <p>Acesse <strong style="color:var(--text)">ads.manager.facebook.com</strong> → clique em "+ Criar" → selecione o objetivo.</p>
+            <div class="example">
+              <div class="example-label">Configurações do nível campanha</div>
+              <p>
+                <strong style="color:var(--text)">Objetivo:</strong> "Geração de cadastros" (Leads)<br>
+                <strong style="color:var(--text)">Nome sugerido:</strong> "Seguro Vida PJ — Porto Seguro — Jacareí — [mês/ano]"<br>
+                <strong style="color:var(--text)">Limite de gastos:</strong> defina um limite mensal para controle<br>
+                <strong style="color:var(--text)">Advantage Campaign Budget:</strong> ative apenas depois do primeiro mês
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Objetivo "Geração de cadastros" selecionado</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Nome da campanha organizado para fácil identificação</span></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-5-2">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-5-2', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-5">Nível 2 · Conjunto</div>
+            <h3>Configurar público, local e orçamento</h3>
+            <p>Esta é a etapa mais importante. Aqui você decide quem vai ver seu anúncio e quanto vai gastar por dia.</p>
+            <div class="example">
+              <div class="example-label">Configurações do conjunto de anúncios</div>
+              <p>
+                <strong style="color:var(--text)">Localização:</strong> Jacareí + raio de 40km (inclui SJC, Taubaté, Caçapava)<br>
+                <strong style="color:var(--text)">Idade:</strong> 28 a 55 anos<br>
+                <strong style="color:var(--text)">Gênero:</strong> Todos<br>
+                <strong style="color:var(--text)">Segmentação detalhada:</strong> "Proprietários de empresas", "Gestão de empresas", "Recursos humanos"<br>
+                <strong style="color:var(--text)">Orçamento:</strong> R$35/dia (R$1.050/mês)<br>
+                <strong style="color:var(--text)">Posicionamentos:</strong> Automático (deixe a Meta decidir no início)<br>
+                <strong style="color:var(--text)">Tipo de orçamento:</strong> Diário (mais controle para iniciantes)
+              </p>
+            </div>
+            <div class="info-box"><span class="info-icon">ℹ️</span> Não ative o "Advantage+ Audience" no primeiro mês. Segmente manualmente para entender o que funciona antes de deixar a Meta automatizar tudo.</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Localização configurada corretamente</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Segmentação por cargo/interesse adicionada</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Orçamento diário definido (mínimo R$30/dia)</span></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-5-3">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-5-3', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-5">Nível 3 · Anúncio</div>
+            <h3>Subir criativo, texto e vincular o formulário</h3>
+            <p>Última camada antes de publicar. Aqui você junta tudo: a imagem, o texto e o formulário que você preparou nas fases anteriores.</p>
+            <div class="example">
+              <div class="example-label">Checklist do anúncio</div>
+              <p>
+                <strong style="color:var(--text)">Identidade:</strong> Selecione sua Página do Facebook<br>
+                <strong style="color:var(--text)">Formato:</strong> Imagem única (mais simples para começar)<br>
+                <strong style="color:var(--text)">Imagem:</strong> suba o arquivo 1080×1080px criado<br>
+                <strong style="color:var(--text)">Texto principal:</strong> cole o texto da variação escolhida<br>
+                <strong style="color:var(--text)">Headline:</strong> cole o título do anúncio<br>
+                <strong style="color:var(--text)">CTA:</strong> "Saiba mais" ou "Inscreva-se"<br>
+                <strong style="color:var(--text)">Formulário:</strong> clique em "Criar formulário" e monte os campos
+              </p>
+            </div>
+            <div class="tip"><span class="tip-icon">💡</span> Antes de publicar, use o botão "Visualizar" para ver exatamente como o anúncio vai aparecer no feed do celular. Verifique se o texto está completo e a imagem não está cortada.</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Imagem subida e aprovada pelo preview</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Texto e headline preenchidos</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Formulário criado e vinculado ao anúncio</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Preview conferido no mobile</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       FASE 6 — PUBLICAR E MONITORAR
+  ════════════════════════════════════════════ -->
+  <div class="phase phase-6" id="phase-6">
+    <div class="phase-header" onclick="togglePhase(6)">
+      <div class="phase-num">06</div>
+      <div class="phase-meta">
+        <h2>Publicar, monitorar e otimizar</h2>
+        <p>O que fazer depois que a campanha for ao ar</p>
+      </div>
+      <div class="phase-right">
+        <div class="phase-progress-pill" id="pill-6">0/5</div>
+        <svg class="phase-chevron" id="chev-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+    <div class="phase-body" id="body-6">
+
+      <div class="step" id="step-6-1">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-6-1', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-6">Publicação</div>
+            <h3>Publicar e aguardar aprovação da Meta</h3>
+            <p>Após clicar em "Publicar", a Meta analisa o anúncio. O processo leva entre 1 e 24 horas. Por ser categoria especial (seguro), pode demorar um pouco mais.</p>
+            <div class="example">
+              <div class="example-label">Status possíveis após publicar</div>
+              <p>
+                🟡 <strong style="color:var(--text)">Em análise:</strong> aguardando revisão da Meta (normal)<br>
+                🟢 <strong style="color:var(--text)">Ativo:</strong> aprovado e veiculando<br>
+                🔴 <strong style="color:var(--text)">Reprovado:</strong> alguma regra violada → clique em "Ver detalhes" para corrigir<br>
+                🔵 <strong style="color:var(--text)">Aprendizado:</strong> algoritmo ainda otimizando (primeiros 7 dias)
+              </p>
+            </div>
+            <div class="warn"><span class="warn-icon">⚠️</span> Não pause a campanha nos primeiros 7 dias. O algoritmo da Meta precisa de tempo para aprender quem responde melhor ao anúncio. Pausar e religar reinicia esse processo.</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Campanha publicada</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Aguardei aprovação (status "Ativo")</span></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-6-2">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-6-2', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-6">Métricas</div>
+            <h3>O que monitorar e o que significa cada métrica</h3>
+            <div class="example">
+              <div class="example-label">Métricas que importam para você</div>
+              <p>
+                <strong style="color:var(--text)">CPL (Custo por Lead):</strong> quanto você pagou por cada formulário. Meta: R$20–40<br>
+                <strong style="color:var(--text)">Leads:</strong> total de formulários preenchidos<br>
+                <strong style="color:var(--text)">CTR (Taxa de clique):</strong> % de pessoas que clicaram. Bom: acima de 1,5%<br>
+                <strong style="color:var(--text)">CPM:</strong> custo por 1.000 impressões. Referência: R$15–40 em interior de SP<br>
+                <strong style="color:var(--text)">Frequência:</strong> quantas vezes a mesma pessoa viu. Acima de 3x → troque o criativo
+              </p>
+            </div>
+            <div class="tip"><span class="tip-icon">💡</span> Só tome decisões de otimização após <strong style="color:var(--text)">7 dias e pelo menos 10 leads</strong>. Com dados menores do que isso, qualquer ajuste é baseado em ruído, não em tendência real.</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Configurei rotina de conferir as métricas (1x por dia)</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Sei onde baixar os leads no Gerenciador de Anúncios</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Tenho planilha ou CRM para registrar cada lead e o resultado da ligação</span></div>
+        </div>
+      </div>
+
+      <div class="step" id="step-6-3">
+        <div class="step-header">
+          <div class="step-check" onclick="toggleStep('step-6-3', this)"></div>
+          <div class="step-content">
+            <div class="step-tag tag-6">Follow-up</div>
+            <h3>Processo de contato com o lead</h3>
+            <p>A campanha traz o lead — mas a conversão acontece na ligação. Um processo de follow-up bem estruturado pode dobrar sua taxa de fechamento.</p>
+            <div class="example">
+              <div class="example-label">Roteiro de follow-up recomendado</div>
+              <code>⏱ 0–5 min após o lead chegar → Ligue imediatamente
+(Taxa de resposta cai 80% após 30 minutos)
+
+📞 Abordagem na ligação:
+"Oi [nome], sou [seu nome], corretor Porto Seguro.
+Vi que você tem interesse em seguro de vida para
+a [nome da empresa]. Tem 3 minutinhos para eu
+te apresentar as opções?"
+
+📱 Se não atender → WhatsApp:
+"Oi [nome]! Sou [nome], corretor Porto Seguro.
+Você pediu uma cotação para seguro de vida 
+corporativo. Quando posso te ligar? 😊"
+
+🔁 Se não responder → tente por 3 dias:
+Dia 1: ligação + WhatsApp
+Dia 2: só WhatsApp (mensagem diferente)
+Dia 3: última tentativa + encerramento amigável</code>
+            </div>
+            <div class="warn"><span class="warn-icon">⚠️</span> <strong>Regra de ouro:</strong> ligue em até 5 minutos. O lead ainda está com o celular na mão, no contexto do anúncio. Após 1 hora, a taxa de resposta cai drasticamente.</div>
+          </div>
+        </div>
+        <div class="checklist">
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Tenho processo definido de quanto tempo levo para ligar após o lead chegar</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Tenho script básico de abordagem na ligação</span></div>
+          <div class="check-row" onclick="toggleCheck(this)"><div class="check-box"></div><span>Tenho mensagem de WhatsApp preparada para quando não atender</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>Feito para <strong>corretores Porto Seguro</strong> que estão subindo sua primeira campanha de leads no Meta Ads.</p>
+    <p style="margin-top:6px">Seguro de Vida Corporativo · Jacareí e região · B2B</p>
+    <a class="back-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+      ↑ Voltar ao topo
+    </a>
+  </footer>
+
+</div>
+
+<script>
+  // ── State ──
+  const phaseChecks = {};
+
+  function countAll() {
+    const all = document.querySelectorAll('.check-row');
+    const done = document.querySelectorAll('.check-row.done');
+    const total = all.length;
+    const doneCount = done.length;
+    const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-done').textContent = doneCount;
+    document.getElementById('pct-num').textContent = pct;
+    document.getElementById('global-bar').style.width = pct + '%';
+  }
+
+  function updatePhasePill(phaseNum) {
+    const body = document.getElementById('body-' + phaseNum);
+    if (!body) return;
+    const all = body.querySelectorAll('.check-row');
+    const done = body.querySelectorAll('.check-row.done');
+    const pill = document.getElementById('pill-' + phaseNum);
+    if (pill) pill.textContent = done.length + '/' + all.length;
+
+    const phase = document.getElementById('phase-' + phaseNum);
+    if (all.length > 0 && done.length === all.length) {
+      phase.classList.add('complete');
+    } else {
+      phase.classList.remove('complete');
+    }
+  }
+
+  function toggleCheck(row) {
+    row.classList.toggle('done');
+    // find phase number
+    const body = row.closest('.phase-body');
+    if (body) {
+      const num = body.id.replace('body-', '');
+      updatePhasePill(num);
+    }
+    countAll();
+  }
+
+  function toggleStep(stepId, checkEl) {
+    const step = document.getElementById(stepId);
+    step.classList.toggle('done');
+    checkEl.classList.toggle('checked');
+  }
+
+  function togglePhase(num) {
+    const body = document.getElementById('body-' + num);
+    const chev = document.getElementById('chev-' + num);
+    body.classList.toggle('open');
+    chev.classList.toggle('open');
+  }
+
+  // Init — count totals
+  window.addEventListener('DOMContentLoaded', () => {
+    countAll();
+    for (let i = 1; i <= 6; i++) updatePhasePill(i);
+    // open first phase by default
+    togglePhase(1);
+  });
+</script>
+
+</body>
+</html>
